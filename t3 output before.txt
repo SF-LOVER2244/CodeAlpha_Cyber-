@@ -1,0 +1,38 @@
+bandit -r app.py -v
+[main]  INFO    profile include tests: None
+[main]  INFO    profile exclude tests: None
+[main]  INFO    cli include tests: None
+[main]  INFO    cli exclude tests: None
+[main]  INFO    running on Python 3.13.12
+Run started:2026-05-01 14:32:36.732999+00:00
+Files in scope (1):
+        ./app.py (score: {SEVERITY: 5, CONFIDENCE: 3})
+Files excluded (0):
+
+Test results:                                                                
+>> Issue: [B608:hardcoded_sql_expressions] Possible SQL injection vector through string-based query construction.                                         
+   Severity: Medium   Confidence: Low                                        
+   CWE: CWE-89 (https://cwe.mitre.org/data/definitions/89.html)              
+   More Info: https://bandit.readthedocs.io/en/1.9.4/plugins/b608_hardcoded_sql_expressions.html                                                          
+   Location: ./app.py:14:14                                                  
+13
+14          query = f"SELECT * FROM users WHERE username='{username}' AND password='{password}'"
+15          cursor.execute(query)
+
+--------------------------------------------------
+
+Code scanned:                                                                
+        Total lines of code: 17
+        Total lines skipped (#nosec): 0
+
+Run metrics:                                                                 
+        Total issues (by severity):
+                Undefined: 0
+                Low: 0
+                Medium: 1
+                High: 0
+        Total issues (by confidence):
+                Undefined: 0
+                Low: 1
+                Medium: 0
+                High: 0
